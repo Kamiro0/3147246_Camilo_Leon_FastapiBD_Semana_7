@@ -1,5 +1,5 @@
 from sqlalchemy import select
-from app.database import SessionLocal, User  # Ajusta al nombre de tu modelo
+from app.database import SessionLocal, User 
 
 def get_user_by_email(email: str):
     with SessionLocal() as session:

@@ -6,23 +6,23 @@ from app import database, models
 from app.rate_limit import RateLimitMiddleware
 from app.monitoring import REQUEST_COUNT, REQUEST_LATENCY, metrics_response
 
-# Crear tablas en la BD
+
 models.Base.metadata.create_all(bind=database.engine)
 
-# Inicializar FastAPI
+
 app = FastAPI(title='Floristería - Reservas y Equipamiento (flower_)')
 
-# Middleware de rate limiting
+
 app.add_middleware(RateLimitMiddleware)
 
-# Esquema de entrada para reservas
+
 class ReservationIn(BaseModel):
     client_name: str
     equipment_id: int
     quantity: int
     time_slot: datetime
 
-# Dependencia para obtener sesión de la base de datos
+
 def get_db():
     db = database.SessionLocal()
     try:
@@ -30,9 +30,6 @@ def get_db():
     finally:
         db.close()
 
-# ---------------------------
-# Endpoints
-# ---------------------------
 
 @app.get('/equipment', tags=['equipment'])
 async def list_equipment(db: Session = Depends(get_db)):

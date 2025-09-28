@@ -1,7 +1,7 @@
 from sqlalchemy import Column, Integer, String, DateTime, ForeignKey
 from sqlalchemy.orm import relationship
 from datetime import datetime
-from app.database import Base  # ahora sí funciona
+from app.database import Base  
 
 class Equipment(Base):
     __tablename__ = 'flower_equipment'
@@ -18,5 +18,5 @@ class Reservation(Base):
     time_slot = Column(DateTime, nullable=False, index=True)
     created_at = Column(DateTime, default=datetime.utcnow)
 
-    # Relación con Equipment
+  
     equipment = relationship('Equipment')

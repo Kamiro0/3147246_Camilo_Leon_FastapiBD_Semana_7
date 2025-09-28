@@ -5,11 +5,10 @@ from starlette.middleware.base import BaseHTTPMiddleware
 from starlette.requests import Request
 from starlette.responses import JSONResponse
 
-# Configuración de rate limit (en variables de entorno opcionales)
+
 RATE_LIMIT_MAX = int(os.getenv("RATE_LIMIT_MAX", "10"))
 RATE_LIMIT_WINDOW = int(os.getenv("RATE_LIMIT_WINDOW", "60"))
 
-# Almacén en memoria: { (ip, ventana): [conteo, expiración] }
 request_buckets = defaultdict(lambda: [0, 0])
 
 class RateLimitMiddleware(BaseHTTPMiddleware):
@@ -25,16 +24,13 @@ class RateLimitMiddleware(BaseHTTPMiddleware):
 
         count, expires_at = request_buckets[key]
 
-        # Si ya expiró la ventana, reiniciar
         if expires_at < time.time():
             count = 0
             expires_at = time.time() + self.window_seconds
 
-        # Incrementar
         count += 1
         request_buckets[key] = [count, expires_at]
 
-        # Validar límite
         if count > self.max_requests:
             return JSONResponse(
                 status_code=429,

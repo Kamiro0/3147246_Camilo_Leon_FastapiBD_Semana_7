@@ -1,5 +1,5 @@
 @echo off
-REM Levantar app: uvicorn app.main:app --reload --port 8000
+REM 
 echo GET /equipment (primera vez = cache miss)
 curl -i http://localhost:8000/equipment
 echo.
